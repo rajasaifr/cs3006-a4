@@ -77,7 +77,20 @@ void saxpyCuda(int N, float alpha, float* xarray, float* yarray, float* resultar
     //
         
     // start timing after allocation of device memory
+    size_t bytes = N * sizeof(float);
+
+    cudaMalloc(&device_x, bytes);
+    cudaMalloc(&device_y, bytes);
+    cudaMalloc(&device_result, bytes);
+
+    cudaEvent_t start, stop;
+    cudaEventCreate(&start);
+    cudaEventCreate(&stop);
+
     double startTime = CycleTimer::currentSeconds();
+
+    cudaMemcpy(device_x, xarray, bytes, cudaMemcpyHostToDevice);
+    cudaMemcpy(device_y, yarray, bytes, cudaMemcpyHostToDevice);
 
     //
     // CS149 TODO: copy input arrays to the GPU using cudaMemcpy
@@ -86,7 +99,17 @@ void saxpyCuda(int N, float alpha, float* xarray, float* yarray, float* resultar
    
     // run CUDA kernel. (notice the <<< >>> brackets indicating a CUDA
     // kernel launch) Execution on the GPU occurs here.
+    cudaEventRecord(start);
+
     saxpy_kernel<<<blocks, threadsPerBlock>>>(N, alpha, device_x, device_y, device_result);
+
+    cudaEventRecord(stop);
+    cudaEventSynchronize(stop);
+
+    float kernelMs = 0;
+    cudaEventElapsedTime(&kernelMs, start, stop);
+
+    cudaMemcpy(resultarray, device_result, bytes, cudaMemcpyDeviceToHost);
 
     //
     // CS149 TODO: copy result from GPU back to CPU using cudaMemcpy
@@ -102,11 +125,19 @@ void saxpyCuda(int N, float alpha, float* xarray, float* yarray, float* resultar
 		errCode, cudaGetErrorString(errCode));
     }
 
+    printf("Kernel-only SAXPY: %.3f ms\t[%.3f GB/s]\n",
+           kernelMs, GBPerSec(totalBytes, kernelMs / 1000.0f));
+
     double overallDuration = endTime - startTime;
     printf("Effective BW by CUDA saxpy: %.3f ms\t\t[%.3f GB/s]\n", 1000.f * overallDuration, GBPerSec(totalBytes, overallDuration));
 
     //
-    // CS149 TODO: free memory buffers on the GPU using cudaFree
+    cudaFree(device_x);
+    cudaFree(device_y);
+    cudaFree(device_result);
+
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
     //
     
 }
