@@ -56,6 +56,11 @@ __constant__ float  cuConstColorRamp[COLOR_MAP_SIZE][3];
 #include "noiseCuda.cu_inl"
 #include "lookupColor.cu_inl"
 
+#define SCAN_BLOCK_DIM 256
+#include "circleBoxTest.cu_inl"
+#include "exclusiveScan.cu_inl"
+
+
 
 // kernelClearImageSnowflake -- (CUDA device code)
 //
@@ -385,37 +390,101 @@ shadePixel(int circleIndex, float2 pixelCenter, float3 p, float4* imagePtr) {
 // ensure order of update or mutual exclusion on the output image, the
 // resulting image will be incorrect.
 
+
 __global__ void kernelRenderCircles() {
     int x = blockIdx.x * blockDim.x + threadIdx.x;
     int y = blockIdx.y * blockDim.y + threadIdx.y;
+    int tid = threadIdx.y * blockDim.x + threadIdx.x;
 
     int width = cuConstRendererParams.imageWidth;
     int height = cuConstRendererParams.imageHeight;
+    int numCircles = cuConstRendererParams.numCircles;
 
-    if (x >= width || y >= height)
-        return;
+    bool valid = x < width && y < height;
+
+    float invW = 1.f / width;
+    float invH = 1.f / height;
 
     float2 center = make_float2(
-        (x + 0.5f) / width,
-        (y + 0.5f) / height
+        (x + 0.5f) * invW,
+        (y + 0.5f) * invH
     );
 
-    float4* pixel = (float4*)(
-        &cuConstRendererParams.imageData[4 * (y * width + x)]
-    );
+    float left = blockIdx.x * blockDim.x * invW;
+    float right = (blockIdx.x + 1) * blockDim.x * invW;
+    float bottom = blockIdx.y * blockDim.y * invH;
+    float top = (blockIdx.y + 1) * blockDim.y * invH;
 
-    float4 color = *pixel;
+    __shared__ uint flags[256];
+    __shared__ uint offsets[256];
+    __shared__ uint scratch[512];
+    __shared__ int circleIDs[256];
+    __shared__ float3 positions[256];
+    __shared__ int count;
 
-    for (int i = 0; i < cuConstRendererParams.numCircles; i++) {
-        float3 pos = *(float3*)(
-            &cuConstRendererParams.position[3 * i]
+    float4* pixel = nullptr;
+    float4 color;
+
+    if (valid) {
+        pixel = (float4*)(
+            &cuConstRendererParams.imageData[4 * (y * width + x)]
         );
-
-        shadePixel(i, center, pos, &color);
+        color = *pixel;
     }
 
-    *pixel = color;
+    for (int base = 0; base < numCircles; base += 256) {
+        int i = base + tid;
+        float3 pos;
+        uint hit = 0;
+
+        if (i < numCircles) {
+            pos = *(float3*)(
+                &cuConstRendererParams.position[3 * i]
+            );
+
+            float radius = cuConstRendererParams.radius[i];
+
+            hit = circleInBoxConservative(
+                pos.x, pos.y, radius,
+                left, right, top, bottom
+            );
+        }
+
+        flags[tid] = hit;
+        __syncthreads();
+
+        sharedMemExclusiveScan(
+            tid, flags, offsets, scratch, 256
+        );
+
+        __syncthreads();
+
+        if (hit) {
+            circleIDs[offsets[tid]] = i;
+            positions[offsets[tid]] = pos;
+        }
+
+        if (tid == 255)
+            count = offsets[255] + flags[255];
+
+        __syncthreads();
+
+        if (valid) {
+            for (int j = 0; j < count; j++) {
+                shadePixel(
+                    circleIDs[j], center,
+                    positions[j], &color
+                );
+            }
+        }
+
+        __syncthreads();
+    }
+
+    if (valid)
+        *pixel = color;
 }
+
 
 
 ////////////////////////////////////////////////////////////////////////////////////////
