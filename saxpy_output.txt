@@ -6,9 +6,9 @@ Device 0: Tesla T4
    CUDA Cap:   7.5
 ---------------------------------------------------------
 Running 3 timing tests:
-Kernel-only SAXPY: 4.682 ms	[238.677 GB/s]
-Effective BW by CUDA saxpy: 279.900 ms		[3.993 GB/s]
-Kernel-only SAXPY: 4.583 ms	[243.829 GB/s]
-Effective BW by CUDA saxpy: 297.063 ms		[3.762 GB/s]
-Kernel-only SAXPY: 4.596 ms	[243.152 GB/s]
-Effective BW by CUDA saxpy: 282.398 ms		[3.957 GB/s]
+Kernel-only SAXPY: 4.679 ms	[238.871 GB/s]
+Effective BW by CUDA saxpy: 285.574 ms		[3.913 GB/s]
+Kernel-only SAXPY: 4.565 ms	[244.815 GB/s]
+Effective BW by CUDA saxpy: 312.351 ms		[3.578 GB/s]
+Kernel-only SAXPY: 4.631 ms	[241.319 GB/s]
+Effective BW by CUDA saxpy: 294.417 ms		[3.796 GB/s]

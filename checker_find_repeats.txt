@@ -6,23 +6,23 @@ Running tests:
 
 Element Count: 1000000
 Correctness passed!
-Student Time: 0.852
-Ref Time: 1.079
+Student Time: 0.938
+Ref Time: 1.142
 
 Element Count: 10000000
 Correctness passed!
-Student Time: 10.232
-Ref Time: 11.838
+Student Time: 10.204
+Ref Time: 12.965
 
 Element Count: 20000000
 Correctness passed!
-Student Time: 19.223
-Ref Time: 22.367
+Student Time: 19.302
+Ref Time: 21.224
 
 Element Count: 40000000
 Correctness passed!
-Student Time: 38.406
-Ref Time: 42.358
+Student Time: 38.264
+Ref Time: 42.467
 
 -------------------------
 Find_repeats Score Table:
@@ -30,10 +30,10 @@ Find_repeats Score Table:
 -------------------------------------------------------------------------
 | Element Count   | Ref Time        | Student Time    | Score           |
 -------------------------------------------------------------------------
-| 1000000         | 1.079           | 0.852           | 1.25            |
-| 10000000        | 11.838          | 10.232          | 1.25            |
-| 20000000        | 22.367          | 19.223          | 1.25            |
-| 40000000        | 42.358          | 38.406          | 1.25            |
+| 1000000         | 1.142           | 0.938           | 1.25            |
+| 10000000        | 12.965          | 10.204          | 1.25            |
+| 20000000        | 21.224          | 19.302          | 1.25            |
+| 40000000        | 42.467          | 38.264          | 1.25            |
 -------------------------------------------------------------------------
 |                                   | Total score:    | 5.0/5.0         |
 -------------------------------------------------------------------------
