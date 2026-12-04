@@ -1,57 +1,57 @@
 
 Running scene: rgb...
 [rgb] Correctness passed!
-[rgb] Student times:  [0.283, 0.304, 0.3014]
-[rgb] Reference times:  [0.2829, 0.2884, 0.2928]
+[rgb] Student times:  [0.2698, 0.2871, 0.2817]
+[rgb] Reference times:  [0.2877, 0.2818, 0.2928]
 
 Running scene: rand10k...
 [rand10k] Correctness passed!
-[rand10k] Student times:  [5.8403, 5.5327, 4.9227]
-[rand10k] Reference times:  [4.1444, 3.6206, 3.2969]
+[rand10k] Student times:  [2.7374, 2.917, 2.558]
+[rand10k] Reference times:  [4.1599, 3.9953, 3.9233]
 
 Running scene: rand100k...
 [rand100k] Correctness passed!
-[rand100k] Student times:  [50.2062, 41.1836, 40.3022]
-[rand100k] Reference times:  [32.4257, 32.4335, 33.7093]
+[rand100k] Student times:  [28.5361, 26.2859, 22.4023]
+[rand100k] Reference times:  [38.1614, 40.6909, 38.7969]
 
 Running scene: pattern...
 [pattern] Correctness passed!
-[pattern] Student times:  [0.5418, 0.5486, 0.5441]
-[pattern] Reference times:  [0.5222, 0.5399, 0.5368]
+[pattern] Student times:  [0.306, 0.2966, 0.3107]
+[pattern] Reference times:  [0.4091, 0.4194, 0.4163]
 
 Running scene: snowsingle...
 [snowsingle] Correctness passed!
-[snowsingle] Student times:  [32.7466, 40.0551, 30.5446]
-[snowsingle] Reference times:  [27.2075, 34.2758, 39.6548]
+[snowsingle] Student times:  [11.8275, 12.7771, 9.7315]
+[snowsingle] Reference times:  [26.538, 26.5148, 34.1135]
 
 Running scene: biglittle...
 [biglittle] Correctness passed!
-[biglittle] Student times:  [24.908, 21.4062, 21.4241]
-[biglittle] Reference times:  [17.4689, 15.7195, 15.7875]
+[biglittle] Student times:  [19.9528, 19.2468, 16.5663]
+[biglittle] Reference times:  [16.8133, 16.7559, 19.6772]
 
 Running scene: rand1M...
 [rand1M] Correctness passed!
-[rand1M] Student times:  [252.6836, 253.2731, 253.3179]
-[rand1M] Reference times:  [233.8135, 233.329, 234.2005]
+[rand1M] Student times:  [106.3111, 97.876, 96.5758]
+[rand1M] Reference times:  [234.5967, 235.5486, 235.8411]
 
 Running scene: micro2M...
 [micro2M] Correctness passed!
-[micro2M] Student times:  [483.7006, 483.9377, 485.5204]
-[micro2M] Reference times:  [447.4681, 449.3378, 449.7464]
+[micro2M] Student times:  [167.0922, 167.031, 167.2762]
+[micro2M] Reference times:  [447.4536, 449.2967, 451.6]
 ------------
 Score table:
 ------------
 --------------------------------------------------------------------------
 | Scene Name      | Ref Time (T_ref) | Your Time (T)   | Score           |
 --------------------------------------------------------------------------
-| rgb             | 0.2829           | 0.283           | 9               |
-| rand10k         | 3.2969           | 4.9227          | 7               |
-| rand100k        | 32.4257          | 40.3022         | 8               |
-| pattern         | 0.5222           | 0.5418          | 9               |
-| snowsingle      | 27.2075          | 30.5446         | 9               |
-| biglittle       | 15.7195          | 21.4062         | 8               |
-| rand1M          | 233.329          | 252.6836        | 9               |
-| micro2M         | 447.4681         | 483.7006        | 9               |
+| rgb             | 0.2818           | 0.2698          | 9               |
+| rand10k         | 3.9233           | 2.558           | 9               |
+| rand100k        | 38.1614          | 22.4023         | 9               |
+| pattern         | 0.4091           | 0.2966          | 9               |
+| snowsingle      | 26.5148          | 9.7315          | 9               |
+| biglittle       | 16.7559          | 16.5663         | 9               |
+| rand1M          | 234.5967         | 96.5758         | 9               |
+| micro2M         | 447.4536         | 167.031         | 9               |
 --------------------------------------------------------------------------
-|                                    | Total score:    | 68/72           |
+|                                    | Total score:    | 72/72           |
 --------------------------------------------------------------------------

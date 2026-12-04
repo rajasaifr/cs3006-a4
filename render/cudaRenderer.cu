@@ -415,9 +415,8 @@ __global__ void kernelRenderCircles() {
     float bottom = blockIdx.y * blockDim.y * invH;
     float top = (blockIdx.y + 1) * blockDim.y * invH;
 
-    __shared__ uint flags[256];
-    __shared__ uint offsets[256];
-    __shared__ uint scratch[512];
+    __shared__ int warpCounts[8];
+    __shared__ int warpOffsets[8];
     __shared__ int circleIDs[256];
     __shared__ float3 positions[256];
     __shared__ int count;
@@ -450,22 +449,37 @@ __global__ void kernelRenderCircles() {
             );
         }
 
-        flags[tid] = hit;
+        int lane = tid & 31;
+        int warp = tid >> 5;
+
+        unsigned mask = __ballot_sync(0xffffffffu, hit != 0);
+
+        unsigned lowerMask = (1u << lane) - 1u;
+        int localOffset = __popc(mask & lowerMask);
+
+        if (lane == 0)
+            warpCounts[warp] = __popc(mask);
+
         __syncthreads();
 
-        sharedMemExclusiveScan(
-            tid, flags, offsets, scratch, 256
-        );
+        if (tid == 0) {
+            int total = 0;
+
+            for (int w = 0; w < 8; w++) {
+                warpOffsets[w] = total;
+                total += warpCounts[w];
+            }
+
+            count = total;
+        }
 
         __syncthreads();
 
         if (hit) {
-            circleIDs[offsets[tid]] = i;
-            positions[offsets[tid]] = pos;
+            int offset = warpOffsets[warp] + localOffset;
+            circleIDs[offset] = i;
+            positions[offset] = pos;
         }
-
-        if (tid == 255)
-            count = offsets[255] + flags[255];
 
         __syncthreads();
 
