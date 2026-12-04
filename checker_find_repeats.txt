@@ -1,0 +1,39 @@
+Test: find_repeats
+
+--------------
+Running tests:
+--------------
+
+Element Count: 1000000
+Correctness passed!
+Student Time: 0.852
+Ref Time: 1.079
+
+Element Count: 10000000
+Correctness passed!
+Student Time: 10.232
+Ref Time: 11.838
+
+Element Count: 20000000
+Correctness passed!
+Student Time: 19.223
+Ref Time: 22.367
+
+Element Count: 40000000
+Correctness passed!
+Student Time: 38.406
+Ref Time: 42.358
+
+-------------------------
+Find_repeats Score Table:
+-------------------------
+-------------------------------------------------------------------------
+| Element Count   | Ref Time        | Student Time    | Score           |
+-------------------------------------------------------------------------
+| 1000000         | 1.079           | 0.852           | 1.25            |
+| 10000000        | 11.838          | 10.232          | 1.25            |
+| 20000000        | 22.367          | 19.223          | 1.25            |
+| 40000000        | 42.358          | 38.406          | 1.25            |
+-------------------------------------------------------------------------
+|                                   | Total score:    | 5.0/5.0         |
+-------------------------------------------------------------------------
